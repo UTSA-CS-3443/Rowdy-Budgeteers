@@ -19,6 +19,7 @@ Riddah Junaid
 
 ## How to Run
 For the assignment use the Login info provided from the example or Jesses mock profile. After you login, you will be able to see his dashboard and all of the pre stored information we have present. From there you can add, remove, or update purchases. Additionally, you can create new budgets that will then be tracked for a course of time. You can then view spending reports from the budgets created and the spending that goes into those budgets. Once you are done updating any spending information, you can log out and the info will be saved within the data file.
+For example, imagine Jesse gets paid $1,200 from his job. He can login to the dashboard and record a $1,200 paycheck as income and then create a $300 food budget. From that budget, if he goes and gets groceries for $45 he can then log them within that budget for the given time period. He can then go to reports for the month and sees $1,200 for income, $45 for expenses, and $1,155 for savings
 
 ## Known Issues
 Must be run in JDK25
