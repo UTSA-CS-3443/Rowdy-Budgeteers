@@ -3,11 +3,7 @@ package main.java.controller;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.beans.property.ReadOnlyStringWrapper;
 
 import main.java.BankingApplication;
@@ -118,8 +114,20 @@ public class TransactionController {
                 new ReadOnlyStringWrapper(cellData.getValue().getDate().toString()));
 
         amountColumn.setCellValueFactory(cellData ->
-                new ReadOnlyObjectWrapper<>(cellData.getValue().getCost()));
+                new ReadOnlyObjectWrapper<>(cellData.getValue().getCost())
+        );
 
+        amountColumn.setCellFactory(column -> new TableCell<Transaction, Double>() {
+            @Override
+            protected void updateItem(Double amount, boolean empty) {
+                super.updateItem(amount, empty);
+                if (empty || amount == null) {
+                    setText(null);
+                } else {
+                    setText(String.format(Locale.US, "$%,.2f", amount));
+                }
+            }
+        });
     }
 
 
