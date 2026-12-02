@@ -222,38 +222,6 @@
                                        -fx-background-radius: 2;"/>
 
                     </VBox>
-
-                    <!-- NET SAVINGS -->
-                    <VBox spacing="12"
-                          HBox.hgrow="ALWAYS"
-                          style="-fx-background-color: white;
-                                 -fx-background-radius: 8;
-                                 -fx-border-color: #E2E5E9;
-                                 -fx-border-radius: 8;
-                                 -fx-padding: 22;">
-
-                        <Label text="NET SAVINGS"
-                               textFill="#666666">
-                            <font>
-                                <Font size="13" name="System Bold"/>
-                            </font>
-                        </Label>
-
-                        <Label fx:id="netSavingsLabel"
-                               text="Not tracked"
-                               textFill="#12304F">
-                            <font>
-                                <Font size="25" name="System Bold"/>
-                            </font>
-                        </Label>
-
-                        <Region prefHeight="3"
-                                maxHeight="3"
-                                style="-fx-background-color: #12304F;
-                                       -fx-background-radius: 2;"/>
-
-                    </VBox>
-
                 </HBox>
             </VBox>
 

@@ -1,2 +1,3 @@
 (String transactionID, String purchaseName, String purchaseType, LocalDate date, double cost)
 1000,Mcdonalds,Food,2026-11-30,10.0
+1001,7-Eleven,Transportation,2026-12-01,34.56

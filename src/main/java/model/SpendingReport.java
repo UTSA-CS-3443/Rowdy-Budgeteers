@@ -12,13 +12,24 @@ public class SpendingReport {
     private LocalDate startDate;
     private LocalDate endDate;
     private double totalSpending;
+    private double totalIncome;
 
     // Constructor
     public SpendingReport(LocalDate startDate, LocalDate endDate) {
         this.startDate = startDate;
         this.endDate = endDate;
         this.totalSpending = 0.0;
+        this.totalIncome = 0.0;
     }
+
+    private boolean isWithinDateRange(Transaction transaction) {
+        if (transaction == null || transaction.getDate() == null) {
+            return false;
+        }
+        LocalDate date = transaction.getDate();
+        return !date.isBefore(startDate) && !date.isAfter(endDate);
+    }
+
     // Calculate total spending within the selected date range
     public double calculateTotal(List<Transaction> transactions) {
         totalSpending = 0.0;
@@ -115,6 +126,32 @@ public class SpendingReport {
                 budgetSpending,
                 remaining,
                 status);
+    }
+
+    // Calculate income based on a $400 weekly paycheck every Monday.
+    public double calculateTotalIncome() {
+
+        double totalIncome = 0.0;
+
+        LocalDate payday = startDate;
+
+        // Find the first Monday within the selected date range.
+        while (payday.getDayOfWeek() !=
+                java.time.DayOfWeek.MONDAY) {
+            payday = payday.plusDays(1);
+
+            if (payday.isAfter(endDate)) {
+                return totalIncome;
+            }
+        }
+
+        // Add $400 for every Monday in the selected period.
+        while (!payday.isAfter(endDate)) {
+            totalIncome += 400.00;
+            payday = payday.plusWeeks(1);
+        }
+
+        return totalIncome;
     }
 
     // Return total spending

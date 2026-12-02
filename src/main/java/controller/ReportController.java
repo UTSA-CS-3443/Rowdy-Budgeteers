@@ -30,7 +30,6 @@ public class ReportController {
 
     @FXML private Label totalIncomeLabel;
     @FXML private Label totalExpensesLabel;
-    @FXML private Label netSavingsLabel;
 
     @FXML private TableView<Map.Entry<String, Double>> spendingTable;
     @FXML private TableColumn<Map.Entry<String, Double>, String> categoryColumn;
@@ -150,14 +149,14 @@ public class ReportController {
 
         double totalSpending = report.calculateTotal(transactions);
 
-        // Income is not currently stored by the Transaction model.
-        totalIncomeLabel.setText("Not tracked");
+        // Display estimated weekly income.
+        double totalIncome = report.calculateTotalIncome();
+
+        totalIncomeLabel.setText(String.format(
+                Locale.US, "$%,.2f", totalIncome));
 
         totalExpensesLabel.setText(String.format(
                 Locale.US, "$%,.2f", totalSpending));
-
-        // Net savings cannot be calculated without income data.
-        netSavingsLabel.setText("Not tracked");
 
         // Get the total spending for each category.
         Map<String, Double> categorySpending =
