@@ -114,7 +114,7 @@ public class ReportController {
 
         } else if ("All Time".equals(selectedPeriod)) {
 
-            startDate = LocalDate.of(1900, 1, 1);
+            startDate = LocalDate.of(2025, 1, 1);
 
         } else {
 

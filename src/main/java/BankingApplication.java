@@ -23,7 +23,7 @@ public class BankingApplication extends Application {
 
         // Load Login Screen
         FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/layouts/login-screen.fxml")
+                getClass().getResource("/view/login-screen.fxml")
         );
 
         Parent root = loader.load();
@@ -45,7 +45,7 @@ public class BankingApplication extends Application {
 
         FXMLLoader loader = new FXMLLoader(
                 BankingApplication.class.getResource(
-                        "/layouts/" + fxmlFile
+                        "/view/" + fxmlFile
                 )
         );
 
