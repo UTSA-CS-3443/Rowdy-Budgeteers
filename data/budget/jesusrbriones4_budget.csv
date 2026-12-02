@@ -1,2 +1,4 @@
 (String budgetID, String budgetType, double budgetLimit, LocalDate startDate, LocalDate endDate)
-f03e0e05-1aa5-43f7-b0a9-98c0840c68ea,Food,1000.0,2026-11-23,2026-11-27
+1000,Food,564.77,2026-09-01,2026-11-30
+1001,Transportation,100.0,2026-09-01,2026-11-30
+1002,Other,3.0,2026-08-31,2026-11-30

@@ -33,7 +33,6 @@ public class DataManager {
         this.loggedInUser = loggedInUser;
     }
 
-
     //USER METHODS COMPLETE
     public List<Person> getUsers() {
         return users;

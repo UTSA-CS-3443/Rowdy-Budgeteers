@@ -1,5 +1,6 @@
 package main.java.controller;
 
+import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
@@ -62,7 +63,7 @@ public class TransactionController {
     private TableColumn<Transaction, String> dateColumn;
 
     @FXML
-    private TableColumn<Transaction, String> amountColumn;
+    private TableColumn<Transaction, Double> amountColumn;
 
 
     // CONSTRUCTOR
@@ -117,7 +118,8 @@ public class TransactionController {
                 new ReadOnlyStringWrapper(cellData.getValue().getDate().toString()));
 
         amountColumn.setCellValueFactory(cellData ->
-                new ReadOnlyStringWrapper(String.format(Locale.US, "$%,.2f", cellData.getValue().getCost())));
+                new ReadOnlyObjectWrapper<>(cellData.getValue().getCost()));
+
     }
 
 
