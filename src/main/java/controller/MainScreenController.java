@@ -104,7 +104,7 @@ public class MainScreenController {
         );
 
         // Set the account opening date.
-        LocalDate accountStartDate = LocalDate.of(2025, 1, 1);
+        LocalDate accountStartDate = LocalDate.of(2026, 1, 1);
 
         // Get the user's transactions.
         List<Transaction> transactions =
