@@ -178,6 +178,16 @@ public class BudgetController {
             return;
         }
 
+        // Check if a budget already exists for this category.
+        for (Budget existingBudget : dataManager.getBudgets()) {
+
+            if (existingBudget.getBudgetType().equalsIgnoreCase(category)) {
+                messageLabel.setText(
+                        "A budget already exists for this category.");
+                return;
+            }
+        }
+
         String budgetID = dataManager.generateNextBudgetID();
         Budget budget = new Budget(budgetID, category, amount, startDate, endDate);
 

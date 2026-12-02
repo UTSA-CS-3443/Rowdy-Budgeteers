@@ -52,7 +52,7 @@ public class MainScreenController {
     private TableColumn<Transaction, String> categoryColumn;
 
     @FXML
-    private TableColumn<Transaction, String> amountColumn;
+    private TableColumn<Transaction, Double> amountColumn;
 
     @FXML
     private TableColumn<Transaction, String> descriptionColumn;
@@ -90,9 +90,6 @@ public class MainScreenController {
 
     private void updateFinancialSummary() {
 
-        // Account balance is not currently available in the model
-        totalBalanceLabel.setText("N/A");
-
         // Calculate spending for the current month
         LocalDate today = LocalDate.now();
 
@@ -104,6 +101,29 @@ public class MainScreenController {
 
         double monthlySpending = report.calculateTotal(
                 dataManager.getTransactions()
+        );
+
+        // Set the account opening date.
+        LocalDate accountStartDate = LocalDate.of(2025, 1, 1);
+
+        // Get the user's transactions.
+        List<Transaction> transactions =
+                dataManager.getTransactions();
+
+        // Calculate lifetime income and expenses.
+        SpendingReport accountReport = new SpendingReport(
+                accountStartDate, today
+        );
+
+        double totalIncome = accountReport.calculateTotalIncome();
+
+        double totalExpenses = accountReport.calculateTotal(transactions);
+
+        // Calculate the account balance.
+        double totalBalance = totalIncome - totalExpenses;
+
+        totalBalanceLabel.setText(
+                String.format(Locale.US, "$%,.2f", totalBalance)
         );
 
         monthlySpendingLabel.setText(
@@ -146,14 +166,23 @@ public class MainScreenController {
         );
 
         amountColumn.setCellValueFactory(cellData ->
-                new ReadOnlyStringWrapper(
-                        String.format(
-                                Locale.US,
-                                "$%,.2f",
-                                cellData.getValue().getCost()
-                        )
+                new javafx.beans.property.ReadOnlyObjectWrapper<>(
+                        cellData.getValue().getCost()
                 )
         );
+
+        amountColumn.setCellFactory(column -> new javafx.scene.control.TableCell<Transaction, Double>() {
+            @Override
+            protected void updateItem(Double amount, boolean empty) {
+                super.updateItem(amount, empty);
+
+                if (empty || amount == null) {
+                    setText(null);
+                } else {
+                    setText(String.format(Locale.US, "$%,.2f", amount));
+                }
+            }
+        });
 
         descriptionColumn.setCellValueFactory(cellData ->
                 new ReadOnlyStringWrapper(

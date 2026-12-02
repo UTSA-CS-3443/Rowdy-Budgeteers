@@ -97,55 +97,56 @@
 
     <!-- MAIN REPORT CONTENT -->
     <center>
-        <VBox spacing="22">
+        <VBox spacing="15">
 
             <padding>
-                <Insets top="35"
+                <Insets top="25"
                         right="40"
-                        bottom="35"
+                        bottom="25"
                         left="40"/>
             </padding>
 
-            <!-- PAGE TITLE -->
-            <VBox spacing="8">
-
-                <Label text="Financial Reports"
-                       textFill="#12304F">
-                    <font>
-                        <Font size="28" name="System Bold"/>
-                    </font>
-                </Label>
-
-                <Label text="Get a quick overview of your financial activity."
-                       textFill="#666666">
-                    <font>
-                        <Font size="14"/>
-                    </font>
-                </Label>
-
-            </VBox>
-
-            <!-- REPORT PERIOD -->
+            <!-- PAGE TITLE AND REPORT PERIOD -->
             <HBox alignment="CENTER_LEFT"
-                  spacing="15"
-                  style="-fx-background-color: white;
-                         -fx-background-radius: 8;
-                         -fx-border-color: #E2E5E9;
-                         -fx-border-radius: 8;
-                         -fx-padding: 18;">
+                  spacing="15">
 
-                <Label text="Report Period:"
-                       textFill="#12304F">
-                    <font>
-                        <Font size="14" name="System Bold"/>
-                    </font>
-                </Label>
+                <VBox spacing="8">
 
-                <ComboBox fx:id="periodComboBox"
-                          promptText="Select period"
-                          prefWidth="200"
-                          prefHeight="38"
-                          onAction="#handlePeriodChange"/>
+                    <Label text="Financial Reports"
+                           textFill="#12304F">
+                        <font>
+                            <Font size="28" name="System Bold"/>
+                        </font>
+                    </Label>
+
+                    <Label text="Get a quick overview of your financial activity."
+                           textFill="#666666">
+                        <font>
+                            <Font size="14"/>
+                        </font>
+                    </Label>
+
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <HBox alignment="CENTER_RIGHT"
+                      spacing="10">
+
+                    <Label text="Report Period:"
+                           textFill="#12304F">
+                        <font>
+                            <Font size="14" name="System Bold"/>
+                        </font>
+                    </Label>
+
+                    <ComboBox fx:id="periodComboBox"
+                              promptText="Select period"
+                              prefWidth="160"
+                              prefHeight="38"
+                              onAction="#handlePeriodChange"/>
+
+                </HBox>
 
             </HBox>
 
@@ -222,38 +223,6 @@
                                        -fx-background-radius: 2;"/>
 
                     </VBox>
-
-                    <!-- NET SAVINGS -->
-                    <VBox spacing="12"
-                          HBox.hgrow="ALWAYS"
-                          style="-fx-background-color: white;
-                                 -fx-background-radius: 8;
-                                 -fx-border-color: #E2E5E9;
-                                 -fx-border-radius: 8;
-                                 -fx-padding: 22;">
-
-                        <Label text="NET SAVINGS"
-                               textFill="#666666">
-                            <font>
-                                <Font size="13" name="System Bold"/>
-                            </font>
-                        </Label>
-
-                        <Label fx:id="netSavingsLabel"
-                               text="Not tracked"
-                               textFill="#12304F">
-                            <font>
-                                <Font size="25" name="System Bold"/>
-                            </font>
-                        </Label>
-
-                        <Region prefHeight="3"
-                                maxHeight="3"
-                                style="-fx-background-color: #12304F;
-                                       -fx-background-radius: 2;"/>
-
-                    </VBox>
-
                 </HBox>
             </VBox>
 

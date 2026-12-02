@@ -23,13 +23,13 @@ public class BankingApplication extends Application {
 
         // Load Login Screen
         FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/layouts/login-screen.fxml")
+                getClass().getResource("/view/login-screen.fxml")
         );
 
         Parent root = loader.load();
 
         // Create Scene
-        Scene scene = new Scene(root, 500, 650);
+        Scene scene = new Scene(root, 900, 700);
 
         // Configure Window
         primaryStage.setTitle("Rowdy Budgeteers");
@@ -45,7 +45,7 @@ public class BankingApplication extends Application {
 
         FXMLLoader loader = new FXMLLoader(
                 BankingApplication.class.getResource(
-                        "/layouts/" + fxmlFile
+                        "/view/" + fxmlFile
                 )
         );
 
@@ -75,11 +75,32 @@ public class BankingApplication extends Application {
             }
         });
 
+        // Remember the current window settings.
+        double previousWidth = primaryStage.getWidth();
+        double previousHeight = primaryStage.getHeight();
+
+        boolean wasMaximized = primaryStage.isMaximized();
+        boolean wasFullScreen = primaryStage.isFullScreen();
+
+        // Load the new screen without forcing new dimensions.
         Parent root = loader.load();
 
-        primaryStage.setScene(new Scene(root, 900, 700));
+        primaryStage.setScene(new Scene(root));
+
+        // Keep the window resizable.
         primaryStage.setResizable(true);
+
         primaryStage.show();
+
+        // Restore the previous window state.
+        if (wasFullScreen) {
+            primaryStage.setFullScreen(true);
+        } else if (wasMaximized) {
+            primaryStage.setMaximized(true);
+        } else {
+            primaryStage.setWidth(previousWidth);
+            primaryStage.setHeight(previousHeight);
+        }
     }
 
     public static void main(String[] args) {
