@@ -1,12 +1,10 @@
 package main.java.controller;
 
+import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 
 import main.java.BankingApplication;
 import main.java.model.DataManager;
@@ -33,7 +31,7 @@ public class ReportController {
 
     @FXML private TableView<Map.Entry<String, Double>> spendingTable;
     @FXML private TableColumn<Map.Entry<String, Double>, String> categoryColumn;
-    @FXML private TableColumn<Map.Entry<String, Double>, String> totalSpentColumn;
+    @FXML private TableColumn<Map.Entry<String, Double>, Double> totalSpentColumn;
     @FXML private TableColumn<Map.Entry<String, Double>, String> percentageColumn;
 
     public ReportController(DataManager dataManager, Person currentPerson) {
@@ -70,10 +68,24 @@ public class ReportController {
                 new ReadOnlyStringWrapper(
                         cellData.getValue().getKey()));
 
+
         totalSpentColumn.setCellValueFactory(cellData ->
-                new ReadOnlyStringWrapper(String.format(
-                        Locale.US, "$%,.2f",
-                        cellData.getValue().getValue())));
+                new ReadOnlyObjectWrapper<>(cellData.getValue().getValue())
+        );
+
+        totalSpentColumn.setCellFactory(column -> new TableCell<Map.Entry<String, Double>, Double>() {
+            @Override
+            protected void updateItem(Double amount, boolean empty) {
+                super.updateItem(amount, empty);
+
+                if (empty || amount == null) {
+                    setText(null);
+                } else {
+                    setText(String.format(Locale.US, "$%,.2f", amount));
+                }
+            }
+        });
+
 
         percentageColumn.setCellValueFactory(cellData -> {
 
