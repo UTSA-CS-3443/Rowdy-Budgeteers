@@ -19,13 +19,15 @@ Riddah Junaid
 
 ## How to Run
 For the assignment use the Login info provided from the example or Jesses mock profile. After you login, you will be able to see his dashboard and all of the pre stored information we have present. From there you can add, remove, or update purchases. Additionally, you can create new budgets that will then be tracked for a course of time. You can then view spending reports from the budgets created and the spending that goes into those budgets. Once you are done updating any spending information, you can log out and the info will be saved within the data file.
-For example, imagine Jesse gets paid 1,200.00 from his job. He can login to the dashboard and record a 1,200.00 paycheck as income and then create a 300.00 food budget. From that budget, if he goes and gets groceries for $45 he can then log them within that budget for the given time period. He can then go to reports for the month and sees 1,200.00 for income, $4.005 for expenses, and 1,155.00 for savings
+For example, imagine Jesse gets paid 1,200.00 from his job. He can login to the dashboard and record a 1,200.00 paycheck as income and then create a 300.00 food budget. From that budget, if he goes and gets groceries for 45.00 he can then log them within that budget for the given time period. He can then go to reports for the month and sees 1,200.00 for income, 45.00 for expenses, and 1,155.00 for savings
 
 ## Known Issues
 Must be run in JDK25
 
-Net savings cannot be calculated, and income is tracked with a constant bi-weekly input. 
+Net savings cannot be calculated, and income is tracked with a constant bi-weekly input since the creation of the account so it is not accurate. 
 
 CSV parsing may fail with commas in user input
 
-- (All errors within the project have been from team lack of communication over the course of the semester and personal matters which resulted in a rushed assignment, professor was aware over the course of the semester) -
+Under Reports, the sort by amount spent does not work because it sorts as if it were a string.
+
+- (All errors within the project have been from team lack of communication over the course of the semester and personal matters which resulted in a rushed assignment, professor was aware over the course of the semester) - 
