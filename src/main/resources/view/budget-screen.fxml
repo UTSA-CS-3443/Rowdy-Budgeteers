@@ -13,7 +13,7 @@
             fx:controller="main.java.controller.BudgetController"
             style="-fx-background-color: #F7F8FA;">
 
-    <!-- TOP NAVIGATION -->
+    <!-- top Navigation -->
     <top>
         <StackPane prefHeight="100"
                    style="-fx-background-color: white;">
